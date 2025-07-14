@@ -1,0 +1,182 @@
+﻿@model SaleViewModel
+
+@{
+    ViewData["Title"] = "New Sale";
+}
+
+<div class="container">
+    <h2>@ViewData["Title"]</h2>
+
+    <form asp-action="Create" id="saleForm">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label asp-for="CustomerName" class="control-label"></label>
+                    <input asp-for="CustomerName" class="form-control" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group mb-3">
+                    <label asp-for="Discount" class="control-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text">৳</span>
+                        <input asp-for="Discount" class="form-control" value="0" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group mb-3">
+                    <label asp-for="PaymentMethod" class="control-label"></label>
+                    <select asp-for="PaymentMethod" class="form-control">
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Credit">Credit</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-12">
+                <h4>Sale Items</h4>
+                <div id="saleItemsContainer">
+                    <!-- Dynamic items will be added here -->
+                </div>
+                <button type="button" class="btn btn-secondary mt-2" id="addItemBtn">
+                    <i class="fas fa-plus"></i> Add Item
+                </button>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="form-group float-end">
+                    <h4>Subtotal: ৳<span id="subtotalAmount">0.00</span></h4>
+                    <h4>Discount: ৳<span id="discountAmount">0.00</span></h4>
+                    <h3>Total: ৳<span id="totalAmount">0.00</span></h3>
+                    <input type="hidden" asp-for="TotalAmount" id="totalAmountInput" />
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group mt-3">
+            <button type="submit" class="btn btn-success btn-lg">
+                <i class="fas fa-check"></i> Complete Sale
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let itemCounter = 0;
+            const products = @Html.Raw(Json.Serialize(Model.AvailableProducts));
+
+            // Add new item row
+            $('#addItemBtn').click(function () {
+                const newItemHtml = `
+                            <div class="row sale-item mb-2" data-index="${itemCounter}">
+                                <div class="col-md-5">
+                                    <select name="SaleItems[${itemCounter}].ProductId" class="form-control product-select" required>
+                                        <option value="">Select Product</option>
+                                        ${products.map(p =>
+                    `<option value="${p.id}"
+                                                data-price="${p.sellingPrice}"
+                                                data-stock="${p.quantityInStock}">
+                                                ${p.displayText}
+                                            </option>`
+                ).join('')}
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" name="SaleItems[${itemCounter}].Quantity"
+                                           class="form-control quantity" value="1" min="1" required />
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" name="SaleItems[${itemCounter}].UnitPrice"
+                                           class="form-control price" step="0.01" required readonly />
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="item-total">0.00</span>
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="button" class="btn btn-danger btn-sm remove-item">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>`;
+
+                $('#saleItemsContainer').append(newItemHtml);
+                itemCounter++;
+            });
+
+            // Remove item row
+            $(document).on('click', '.remove-item', function () {
+                $(this).closest('.sale-item').remove();
+                calculateTotals();
+            });
+
+            // Update price when product selected
+            $(document).on('change', '.product-select', function () {
+                const selectedOption = $(this).find('option:selected');
+                const itemRow = $(this).closest('.sale-item');
+
+                if (selectedOption.val()) {
+                    const price = parseFloat(selectedOption.data('price'));
+                    itemRow.find('.price').val(price.toFixed(2));
+                    calculateItemTotal(itemRow);
+                }
+            });
+
+            // Recalculate when quantity changes
+            $(document).on('input', '.quantity', function () {
+                const itemRow = $(this).closest('.sale-item');
+                const selectedOption = itemRow.find('.product-select option:selected');
+                const maxStock = parseInt(selectedOption.data('stock'));
+
+                if (parseInt($(this).val()) > maxStock) {
+                    $(this).val(maxStock);
+                    alert(`Only ${maxStock} items available in stock`);
+                }
+
+                calculateItemTotal(itemRow);
+            });
+
+            // Calculate item total
+            function calculateItemTotal(itemRow) {
+                const quantity = parseFloat(itemRow.find('.quantity').val()) || 0;
+                const price = parseFloat(itemRow.find('.price').val()) || 0;
+                const total = quantity * price;
+                itemRow.find('.item-total').text(total.toFixed(2));
+                calculateTotals();
+            }
+
+            // Calculate all totals
+            function calculateTotals() {
+                let subtotal = 0;
+                $('.sale-item').each(function () {
+                    const quantity = parseFloat($(this).find('.quantity').val()) || 0;
+                    const price = parseFloat($(this).find('.price').val()) || 0;
+                    subtotal += quantity * price;
+                });
+
+                const discount = parseFloat($('#Discount').val()) || 0;
+                const total = subtotal - discount;
+
+                $('#subtotalAmount').text(subtotal.toFixed(2));
+                $('#discountAmount').text(discount.toFixed(2));
+                $('#totalAmount').text(total.toFixed(2));
+                $('#totalAmountInput').val(total);
+            }
+
+            // Discount change handler
+            $('#Discount').on('input', calculateTotals);
+
+            // Add first item row automatically
+            $('#addItemBtn').click();
+        });
+    </script>
+}

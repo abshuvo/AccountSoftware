@@ -1,0 +1,36 @@
+﻿@using AccountSoftware.ViewModels;
+@model DashboardViewModel
+
+<div class="container mt-4">
+    <h2>Dashboard</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Today's Sales</div>
+                <div class="card-body">
+                    <h4 class="card-title">৳@Model.TodaysSales.ToString("N2")</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Today's Profit</div>
+                <div class="card-body">
+                    <h4 class="card-title">৳@Model.TotalProfit.ToString("N2")</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-header">Low Stock Alerts</div>
+                <div class="card-body">
+                    <h4 class="card-title">@Model.LowStockProducts.Count Items</h4>
+                    <a href="@Url.Action("Index", "Products")" class="text-white">View Products</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

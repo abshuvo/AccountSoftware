@@ -1,0 +1,165 @@
+﻿@model Sale
+@{
+    Layout = null;
+    var subtotal = Model.TotalAmount;
+    var total = subtotal - Model.Discount;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Invoice #@Model.Id</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 12pt;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .company-info {
+            text-align: right;
+        }
+
+        h1 {
+            font-size: 20pt;
+            color: #2c3e50;
+            margin: 0 0 5px 0;
+        }
+
+        .invoice-info {
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            text-align: left;
+            padding: 8px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #f8f9fa;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-size: 10pt;
+            text-align: center;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 50%;
+            right: 50%;
+            transform: translate(50%, 50%) rotate(-45deg);
+            opacity: 0.1;
+            font-size: 60pt;
+            color: #999;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <div class="header">
+            <div>
+                <h1>S.A REFRIGERATION</h1>
+                <div>Mirpur</div>
+                <div>Dhaka</div>
+                <div>01521332348</div>
+            </div>
+            <div class="company-info">
+                <h1>INVOICE</h1>
+                <div><strong>Invoice #:</strong> @Model.Id</div>
+                <div><strong>Date:</strong> @Model.SaleDate.ToString("dd MMM yyyy")</div>
+                @if (!string.IsNullOrEmpty(Model.CustomerName))
+                {
+                    <div><strong>Customer:</strong> @Model.CustomerName</div>
+                }
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Product</th>
+                    <th class="text-right">Price</th>
+                    <th class="text-right">Qty</th>
+                    <th class="text-right">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var (item, index) in Model.SaleItems.Select((item, index) => (item, index)))
+                {
+                    <tr>
+                        <td>@(index + 1)</td>
+                        <td>@item.Product.Name</td>
+                        <td class="text-right">@item.UnitPrice.ToString("C")</td>
+                        <td class="text-right">@item.Quantity</td>
+                        <td class="text-right">@((item.UnitPrice * item.Quantity).ToString("C"))</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-right">Subtotal</td>
+                    <td class="text-right">@subtotal.ToString("C")</td>
+                </tr>
+                @if (Model.Discount > 0)
+                {
+                    <tr>
+                        <td colspan="4" class="text-right">Discount</td>
+                        <td class="text-right">-@Model.Discount.ToString("C")</td>
+                    </tr>
+                }
+                <tr class="total-row">
+                    <td colspan="4" class="text-right">Total</td>
+                    <td class="text-right">@total.ToString("C")</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="payment-method">
+            <strong>Payment Method:</strong> @Model.PaymentMethod
+        </div>
+
+        <div class="footer">
+            <div>Thank you for your business!</div>
+            <div>AC & Fridge Spare Parts | www.yourwebsite.com | contact@yourwebsite.com</div>
+            <div class="watermark">SAMPLE</div>
+        </div>
+    </div>
+</body>
+</html>

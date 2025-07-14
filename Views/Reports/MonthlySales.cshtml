@@ -1,0 +1,186 @@
+﻿@using System.Globalization;
+@model List<AccountSoftware.ViewModels.MonthlySalesReportItem>
+
+@{
+    ViewData["Title"] = "Monthly Sales Report";
+    var year = ViewBag.Year;
+    var totalSales = ViewBag.TotalSales;
+    var grandTotal = ViewBag.GrandTotal;
+    var totalProfit = ViewBag.TotalProfit;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Monthly Sales Report - @year</h2>
+        <div>
+            <a href="@Url.Action("ExportToPdf", new { reportType = "MonthlySales", startDate = new DateTime(year, 1, 1) })"
+               class="btn btn-danger me-2">
+                <i class="fas fa-file-pdf"></i> PDF
+            </a>
+            <a href="@Url.Action("ExportToExcel", new { reportType = "MonthlySales", startDate = new DateTime(year, 1, 1) })"
+               class="btn btn-success">
+                <i class="fas fa-file-excel"></i> Excel
+            </a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Year</label>
+                    <select name="year" class="form-select">
+                        @for (int y = DateTime.Today.Year; y >= DateTime.Today.Year - 5; y--)
+                        {
+                            <option value="@y" selected="@(y == year)">@y</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Month</th>
+                    <th class="text-end">Sales Count</th>
+                    <th class="text-end">Total Amount</th>
+                    <th class="text-end">Profit</th>
+                    <th class="text-end">Profit Margin</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var profitMargin = item.TotalAmount > 0 ?
+                    (item.TotalProfit / item.TotalAmount * 100) : 0;
+
+                    <tr>
+                        <td>@CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(item.Month)</td>
+                        <td class="text-end">@item.SalesCount</td>
+                        <td class="text-end">@item.TotalAmount.ToString("C")</td>
+                        <td class="text-end">@item.TotalProfit.ToString("C")</td>
+                        <td class="text-end">@profitMargin.ToString("0.00")%</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot class="table-secondary">
+                <tr>
+                    <th>Year @year Total</th>
+                    <th class="text-end">@totalSales</th>
+                    <th class="text-end">@grandTotal.ToString("C")</th>
+                    <th class="text-end">@totalProfit.ToString("C")</th>
+                    <th class="text-end">
+                        @{
+                            var yearMargin = grandTotal > 0 ? (totalProfit / grandTotal * 100) : 0;
+                        }
+                        @yearMargin.ToString("0.00")%
+                    </th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Sales Trend</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="salesChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Profit Trend</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="profitChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Prepare data for charts
+            const months = @Html.Raw(Json.Serialize(Model.Select(m =>
+            CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m.Month))));
+            const salesData = @Html.Raw(Json.Serialize(Model.Select(m => m.TotalAmount)));
+            const profitData = @Html.Raw(Json.Serialize(Model.Select(m => m.TotalProfit)));
+
+            // Sales Chart
+            const salesCtx = document.getElementById('salesChart').getContext('2d');
+            new Chart(salesCtx, {
+                type: 'bar',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Sales Amount',
+                        data: salesData,
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function (value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Profit Chart
+            const profitCtx = document.getElementById('profitChart').getContext('2d');
+            new Chart(profitCtx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Profit',
+                        data: profitData,
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function (value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container mt-4">
+    <h2>Reports Dashboard</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5>Sales Reports</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a asp-action="DailySales">Daily Sales Report</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-action="MonthlySales">Monthly Sales Summary</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-action="TopSellingProducts">Top-Selling Products</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5>Inventory Reports</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a asp-action="LowStock">Low Stock Report</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-action="StockValuation">Stock Valuation Report</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a asp-action="Purchases">Purchase Report</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-info text-white">
+                    <h5>Financial Reports</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a asp-action="ProfitAndLoss">Profit & Loss Report</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
