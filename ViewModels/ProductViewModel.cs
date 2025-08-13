@@ -27,6 +27,7 @@ namespace AccountSoftware.ViewModels
 
         [Display(Name = "Minimum Stock Level")]
         public int MinimumStockLevel { get; set; }
+        // For file upload
         public IFormFile? ImageFile { get; set; } // For uploading image
         public string? ExistingImagePath { get; set; } // For displaying current image
         public IEnumerable<SelectListItem>? CategoryList { get; set; }

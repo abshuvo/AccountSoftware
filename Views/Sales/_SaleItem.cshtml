@@ -1,0 +1,29 @@
+﻿@model SaleItemViewModel
+
+<div class="row mb-3 sale-item">
+    <input type="hidden" asp-for="ProductId" name="SaleItems[@Model.Index].ProductId" />
+    <div class="col-md-4">
+        <label asp-for="ProductId" class="form-label">Product</label>
+        <select asp-for="ProductId" name="SaleItems[@Model.Index].ProductId" class="form-control product-select" onchange="updatePrice(this)">
+            <option value="">Select Product</option>
+            @foreach (var product in Model.AvailableProducts)
+            {
+                <option value="@product.Id" data-price="@product.SellingPrice">@product.DisplayText</option>
+            }
+        </select>
+        <span asp-validation-for="ProductId" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Quantity" class="form-label">Quantity</label>
+        <input asp-for="Quantity" name="SaleItems[@Model.Index].Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="UnitPrice" class="form-label">Unit Price</label>
+        <input asp-for="UnitPrice" name="SaleItems[@Model.Index].UnitPrice" class="form-control" readonly />
+        <span asp-validation-for="UnitPrice" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <button type="button" class="btn btn-danger mt-4 remove-item">Remove</button>
+    </div>
+</div>

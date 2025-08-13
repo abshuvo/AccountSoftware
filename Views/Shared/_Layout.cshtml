@@ -73,6 +73,25 @@
             position: absolute !important;
         }
 
+        .sidebar.active {
+            width: 0;
+            overflow: hidden;
+        }
+
+        .main-content.active {
+            width: 100%;
+        }
+@@media (max-width: 768px) {
+    .sidebar.active {
+        width: 0;
+        min-width: 0;
+    }
+
+    .main-content.active {
+        width: 100%;
+    }
+}
+
         @@media (max-width: 768px) {
             .sidebar {
                 width: 80px;
@@ -133,20 +152,20 @@
             </li>
 
             <!-- Inventory Section -->
-            <li class="nav-item">
+           @* <li class="nav-item">
                 <a class="nav-link" asp-controller="Inventory" asp-action="Index">
                     <i class="fas fa-warehouse"></i>
                     <span>Inventory</span>
                 </a>
-            </li>
+            </li>*@
 
             <!-- Purchases Section -->
-            <li class="nav-item">
+          @*  <li class="nav-item">
                 <a class="nav-link" asp-controller="Purchases" asp-action="Index">
                     <i class="fas fa-shopping-basket"></i>
                     <span>Purchases</span>
                 </a>
-            </li>
+            </li>*@
 
             <!-- Reports Section -->
             <li class="nav-item">
@@ -157,23 +176,23 @@
             </li>
 
             <!-- Customers Section -->
-            <li class="nav-item">
+         @*   <li class="nav-item">
                 <a class="nav-link" asp-controller="Customers" asp-action="Index">
                     <i class="fas fa-users"></i>
                     <span>Customers</span>
                 </a>
-            </li>
+            </li>*@
 
             <!-- Suppliers Section -->
-            <li class="nav-item">
+          @*  <li class="nav-item">
                 <a class="nav-link" asp-controller="Suppliers" asp-action="Index">
                     <i class="fas fa-truck"></i>
                     <span>Suppliers</span>
                 </a>
             </li>
-
+*@
             <!-- Settings Dropdown -->
-            <li class="nav-item dropdown">
+   @*         <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="settingsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="fas fa-cog"></i>
                     <span>Settings</span>
@@ -184,7 +203,7 @@
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
                 </ul>
-            </li>
+            </li>*@
         </ul>
     </nav>
 
@@ -201,7 +220,7 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-user-circle fa-fw"></i>
-                                <span>Admin User</span>
+                                <span>@User.Identity.Name</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                                 <li><a class="dropdown-item" href="#">Profile</a></li>

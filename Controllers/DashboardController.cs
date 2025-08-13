@@ -1,9 +1,11 @@
 ﻿using AccountSoftware.Data;
 using AccountSoftware.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AccountSoftware.Controllers
 {
+    [Authorize]
     public class DashboardController : Controller
     {
         private readonly ApplicationDbContext _context;

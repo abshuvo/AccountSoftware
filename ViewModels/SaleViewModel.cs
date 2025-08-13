@@ -8,6 +8,7 @@
         public List<SaleItemViewModel> SaleItems { get; set; } = new List<SaleItemViewModel>();
         public decimal TotalAmount { get; set; }
         public List<ProductSelection> AvailableProducts { get; set; } = new List<ProductSelection>();
+        public int Id { get; internal set; }
     }
 
     public class ProductSelection

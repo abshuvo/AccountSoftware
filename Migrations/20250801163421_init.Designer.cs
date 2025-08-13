@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AccountSoftware.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250716043836_forcast")]
-    partial class forcast
+    [Migration("20250801163421_init")]
+    partial class init
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -191,25 +191,44 @@ namespace AccountSoftware.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("FullName")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<DateTime?>("LastLoginAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("Role")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
 
                     b.ToTable("Users");
 
@@ -217,9 +236,11 @@ namespace AccountSoftware.Migrations
                         new
                         {
                             Id = 1,
+                            CreatedAt = new DateTime(2025, 8, 1, 22, 34, 21, 529, DateTimeKind.Local).AddTicks(7720),
+                            Email = "admin@example.com",
                             FullName = "System Administrator",
                             IsActive = true,
-                            Password = "admin123",
+                            Password = "$2a$11$zmvdvZtpjenfy7mNveQOLeLnzFt0YjVya5BPGH//wlfgzzBqXTcXW",
                             Role = "Admin",
                             Username = "admin"
                         });

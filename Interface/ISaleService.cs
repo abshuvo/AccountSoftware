@@ -1,4 +1,4 @@
-﻿using AccountSoftware.Models;
+﻿/*using AccountSoftware.Models;
 
 namespace AccountSoftware.Interface
 {
@@ -9,3 +9,4 @@ namespace AccountSoftware.Interface
         Task<IEnumerable<Sale>> GetSalesAsync();
     }
 }
+*/
