@@ -1,4 +1,6 @@
 using AccountSoftware.Data;
+using AccountSoftware.Interface;
+using AccountSoftware.Service;
 using Microsoft.EntityFrameworkCore;
 using Rotativa.AspNetCore;
 
@@ -10,7 +12,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddScoped<ISaleService, SaleService>();
 var app = builder.Build();
 // Configure Rotativa AFTER building the app
 RotativaConfiguration.Setup(app.Environment.WebRootPath, "Rotativa");

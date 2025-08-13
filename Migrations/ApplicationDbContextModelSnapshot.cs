@@ -37,18 +37,6 @@ namespace AccountSoftware.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "AC"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Fridge"
-                        });
                 });
 
             modelBuilder.Entity("AccountSoftware.Models.Product", b =>
@@ -67,6 +55,9 @@ namespace AccountSoftware.Migrations
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("ImagePath")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
@@ -210,17 +201,6 @@ namespace AccountSoftware.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            FullName = "System Administrator",
-                            IsActive = true,
-                            Password = "admin123",
-                            Role = "Admin",
-                            Username = "admin"
-                        });
                 });
 
             modelBuilder.Entity("AccountSoftware.Models.Product", b =>

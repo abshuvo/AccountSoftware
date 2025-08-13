@@ -30,5 +30,6 @@ namespace AccountSoftware.Models
 
         public DateTime CreatedDate { get; set; } = DateTime.Now;
         public bool IsActive { get; set; } = true;
+        public string? ImagePath { get; set; }
     }
 }

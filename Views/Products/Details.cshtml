@@ -10,41 +10,55 @@
             <h4>Product Details</h4>
         </div>
         <div class="card-body">
-            <dl class="row">
-                <dt class="col-sm-3">Name</dt>
-                <dd class="col-sm-9">@Model.Name</dd>
-
-                <dt class="col-sm-3">Category</dt>
-                <dd class="col-sm-9">@Model.Category.Name</dd>
-
-                <dt class="col-sm-3">Buying Price</dt>
-                <dd class="col-sm-9">@Model.BuyingPrice.ToString("C")</dd>
-
-                <dt class="col-sm-3">Selling Price</dt>
-                <dd class="col-sm-9">@Model.SellingPrice.ToString("C")</dd>
-
-                <dt class="col-sm-3">In Stock</dt>
-                <dd class="col-sm-9">
-                    <span class="@(Model.QuantityInStock <= Model.MinimumStockLevel ? "text-danger fw-bold" : "")">
-                        @Model.QuantityInStock
-                    </span>
-                </dd>
-
-                <dt class="col-sm-3">Minimum Stock</dt>
-                <dd class="col-sm-9">@Model.MinimumStockLevel</dd>
-
-                <dt class="col-sm-3">Status</dt>
-                <dd class="col-sm-9">
-                    @if (Model.IsActive)
+            <div class="row">
+                <div class="col-md-4">
+                    @if (!string.IsNullOrEmpty(Model.ImagePath))
                     {
-                        <span class="badge bg-success">Active</span>
+                        <img src="@Model.ImagePath" alt="@Model.Name" style="max-width: 200px; height: auto;" class="img-fluid mb-3" />
                     }
                     else
                     {
-                        <span class="badge bg-danger">Inactive</span>
+                        <p>No Image Available</p>
                     }
-                </dd>
-            </dl>
+                </div>
+                <div class="col-md-8">
+                    <dl class="row">
+                        <dt class="col-sm-3">Name</dt>
+                        <dd class="col-sm-9">@Model.Name</dd>
+
+                        <dt class="col-sm-3">Category</dt>
+                        <dd class="col-sm-9">@Model.Category.Name</dd>
+
+                        <dt class="col-sm-3">Buying Price</dt>
+                        <dd class="col-sm-9">@Model.BuyingPrice.ToString("C")</dd>
+
+                        <dt class="col-sm-3">Selling Price</dt>
+                        <dd class="col-sm-9">@Model.SellingPrice.ToString("C")</dd>
+
+                        <dt class="col-sm-3">In Stock</dt>
+                        <dd class="col-sm-9">
+                            <span class="@(Model.QuantityInStock <= Model.MinimumStockLevel ? "text-danger fw-bold" : "")">
+                                @Model.QuantityInStock
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-3">Minimum Stock</dt>
+                        <dd class="col-sm-9">@Model.MinimumStockLevel</dd>
+
+                        <dt class="col-sm-3">Status</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactive</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
         </div>
         <div class="card-footer">
             <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>

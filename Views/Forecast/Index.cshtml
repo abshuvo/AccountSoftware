@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Sales Forecast";
+}
+
+<h1 class="text-2xl font-bold mb-4">Sales Forecast</h1>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+        <span class="block sm:inline">@ViewBag.ErrorMessage</span>
+    </div>
+}
+
+<form asp-action="Forecast" method="post" class="space-y-4">
+    <div>
+        <label class="block text-sm font-medium">Product</label>
+        <select name="productId" class="mt-1 p-2 border rounded w-full" required>
+            <option value="">Select Product</option>
+            @foreach (var product in ViewBag.Products)
+            {
+                <option value="@product.Id">@product.Name</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label class="block text-sm font-medium">Start Date</label>
+        <input type="date" name="startDate" class="mt-1 p-2 border rounded w-full" required />
+    </div>
+    <div>
+        <label class="block text-sm font-medium">Forecast Horizon (Days)</label>
+        <input type="number" name="horizon" min="1" max="30" class="mt-1 p-2 border rounded w-full" required />
+    </div>
+    <button type="submit" class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Generate Forecast</button>
+</form>
+
+@if (ViewBag.Forecast != null)
+{
+    <h2 class="mt-8 text-xl font-semibold">Forecast Results for Product ID: @ViewBag.ProductId</h2>
+    <table class="min-w-full border mt-4">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="p-2 border">Date</th>
+                <th class="p-2 border">Forecasted Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < ViewBag.Forecast.Length; i++)
+            {
+                <tr class="border-t">
+                    <td class="p-2 border">@ViewBag.StartDate.AddDays(i).ToString("yyyy-MM-dd")</td>
+                    <td class="p-2 border">@Math.Round(ViewBag.Forecast[i], 2)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -110,12 +110,14 @@
                             </div>`;
 
                 $('#saleItemsContainer').append(newItemHtml);
-                itemCounter++;
+                reIndexSaleItems();
+               // itemCounter++;
             });
 
             // Remove item row
             $(document).on('click', '.remove-item', function () {
                 $(this).closest('.sale-item').remove();
+                reIndexSaleItems();
                 calculateTotals();
             });
 
@@ -144,6 +146,14 @@
 
                 calculateItemTotal(itemRow);
             });
+            function reIndexSaleItems() {
+                $('#saleItemsContainer .sale-item').each(function (index) {
+                    $(this).attr('data-index', index);
+                    $(this).find('select.product-select').attr('name', `SaleItems[${index}].ProductId`);
+                    $(this).find('input.quantity').attr('name', `SaleItems[${index}].Quantity`);
+                    $(this).find('input.price').attr('name', `SaleItems[${index}].UnitPrice`);
+                });
+            }
 
             // Calculate item total
             function calculateItemTotal(itemRow) {
