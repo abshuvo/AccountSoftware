@@ -39,16 +39,25 @@ namespace AccountSoftware.Controllers
         // POST: Products/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Product product)
+        public async Task<IActionResult> Create(ProductViewModel viewModel)
         {
             if (ModelState.IsValid)
             {
+                var product = new Product
+                {
+                    Name = viewModel.Name,
+                    CategoryId = viewModel.CategoryId,
+                    BuyingPrice = viewModel.BuyingPrice,
+                    SellingPrice = viewModel.SellingPrice,
+                    QuantityInStock = viewModel.QuantityInStock,
+                    MinimumStockLevel = viewModel.MinimumStockLevel
+                };
                 _context.Add(product);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewBag.Categories = _context.Categories.ToList();
-            return View(product);
+            viewModel.CategoryList = new SelectList(_context.Categories, "Id", "Name");
+            return View(viewModel);
         }
 
         public async Task<IActionResult> Details(int? id)
